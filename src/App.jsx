@@ -4,47 +4,47 @@ import Articles from './Articles'
 
 function App({ articles }) {
 
-const[blogs,setBlogs]=useState(articles);
+  const [blogs, setBlogs] = useState(articles);
 
   const handleMostUpvoted = () => {
     // Logic for most upvoted articles
-    const sortUpvotes=[...articles].sort(
-      (a,b)=>b.upvotes-a.upvotes
+    const sortUpvotes = [...articles].sort(
+      (a, b) => b.upvotes - a.upvotes
     )
     setBlogs(sortUpvotes);
   };
 
   const handleMostRecent = () => {
     // Logic for most recent articles
-      const sortMostRecent=[...articles].sort(
-      (a,b)=>new Date(b.date)-new Date(a.date)
+    const sortMostRecent = [...articles].sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
     )
-     setBlogs(sortMostRecent);
+    setBlogs(sortMostRecent);
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     handleMostUpvoted();
-  },[]);
+  }, []);
 
   return (
 
+    <div >
       <div >
-        <div >
-          <label >
-            Sort By
-          </label>
-          <button
-            onClick={handleMostUpvoted}
-          >
-            Most Upvoted
-          </button>
-          <button onClick={handleMostRecent}
-          >
-            Most Recent
-          </button>
-        </div>
-        <Articles articles={blogs} />
+        <label >
+          Sort By
+        </label>
+        <button
+          onClick={handleMostUpvoted}
+        >
+          Most Upvoted
+        </button>
+        <button onClick={handleMostRecent}
+        >
+          Most Recent
+        </button>
       </div>
+      <Articles articles={blogs} />
+    </div>
 
   );
 }
@@ -62,12 +62,12 @@ In React, we generally avoid directly modifying existing state or source data.
 
 
 
- /*Note:
- Here you should not directly modify articles, because props are read-only.
+/*Note:
+Here you should not directly modify articles, because props are read-only.
 
 Instead, create a separate state variable to store the sorted articles.
  
- */
+*/
 
 
 /*
