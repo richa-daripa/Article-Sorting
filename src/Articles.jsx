@@ -13,12 +13,12 @@ function Articles({ articles = [] }) {
         </thead>
         <tbody>
           {
-            articles.map((item,index)=>(
-            <tr  key={index}>
-            <td >{item.title}</td>
-            <td >{item.upvotes}</td>
-            <td >{item.date}</td>
-          </tr>
+            articles.map((item, index) => (
+              <tr key={index}>
+                <td >{item.title}</td>
+                <td >{item.upvotes}</td>
+                <td >{item.date}</td>
+              </tr>
             ))
           }
         </tbody>
