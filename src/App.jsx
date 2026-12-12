@@ -52,27 +52,22 @@ function App({ articles }) {
 export default App;
 
 /*
-Why use [...products] instead of products.sort()?
+Why use [...articles] instead of articles.sort()?
 
-Because .sort() modifies the original array (mutates it).
-
+Because .sort() modifies the original array (mutates it). 
 In React, we generally avoid directly modifying existing state or source data.
- Creating a copy ensures the original product array remains unchanged.
- */
-
+Creating a copy ensures the original product array remains unchanged.
+*/
 
 
 /*Note:
 Here you should not directly modify articles, because props are read-only.
-
 Instead, create a separate state variable to store the sorted articles.
- 
 */
 
 
 /*
 If date values are already stored as numbers, such as timestamps then can use .sort((a,b)=>a.date-b.date) but
-
-if date values are stored as strings then new Date(b.date) converts the date string into a Date object then subtracte
- two Date objects gives the difference in milliseconds.
+if date values are stored as strings then new Date(b.date) converts the date string into a Date object then subtract
+two Date objects gives the difference in milliseconds.
 */
